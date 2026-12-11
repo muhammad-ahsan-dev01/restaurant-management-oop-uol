@@ -19,7 +19,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="course-badge">OOP<br><span>PROJECT</span></div>
-        <p>Made for a simple class demonstration with three sample items.</p>
+        <p>Add your own food and enter order quantities in the local C++ program.</p>
       </div>
     </aside>
 
@@ -42,16 +42,22 @@
         </div>
       </section>
 
-      <section class="stats" aria-label="Sample order overview">
-        <div class="stat"><span class="stat-label">Menu items</span><strong>03</strong><small>Everyday favourites</small></div>
-        <div class="stat"><span class="stat-label">Stock available</span><strong>30</strong><small>After sample order</small></div>
-        <div class="stat"><span class="stat-label">Current order</span><strong>03</strong><small>2 burgers + 1 juice</small></div>
-        <div class="stat accent"><span class="stat-label">Bill total</span><strong>Rs. 1,250</strong><small>Sample amount</small></div>
+      <section class="stats" aria-label="Empty order overview">
+        <div class="stat"><span class="stat-label">Menu items</span><strong>03</strong><small>Starting foods</small></div>
+        <div class="stat"><span class="stat-label">Stock available</span><strong>33</strong><small>Before any order</small></div>
+        <div class="stat"><span class="stat-label">Current order</span><strong>0</strong><small>Nothing selected yet</small></div>
+        <div class="stat accent"><span class="stat-label">Bill total</span><strong>Rs. 0</strong><small>Starts at zero</small></div>
       </section>
 
       <div class="content-grid">
         <section id="menu" class="menu-section">
           <div class="section-heading"><div><p class="section-kicker">01 / MENU</p><h2>What’s on the menu</h2></div><span>3 items available</span></div>
+          <div class="new-food">
+            <label>New food<input placeholder="e.g. Pizza" disabled></label>
+            <label>Price (Rs.)<input placeholder="300" disabled></label>
+            <label>Stock<input placeholder="5" disabled></label>
+            <button type="button" disabled>ADD TO MENU</button>
+          </div>
           <div class="menu-list">
             <article class="food-card"><div class="food-number">01</div><div class="food-info"><h3>Classic Burger</h3><p>Fresh, filling, and always a favourite.</p><span class="stock">10 in stock</span></div><div class="food-right"><strong>Rs. 550</strong><button type="button" disabled>ADD ITEM</button></div></article>
             <article class="food-card"><div class="food-number biryani">02</div><div class="food-info"><h3>Chicken Biryani</h3><p>A warm plate full of familiar flavour.</p><span class="stock">8 in stock</span></div><div class="food-right"><strong>Rs. 400</strong><button type="button" disabled>ADD ITEM</button></div></article>
@@ -61,10 +67,9 @@
         </section>
 
         <aside id="order" class="order-panel">
-          <div class="order-top"><div><p class="section-kicker">02 / ORDER</p><h2>Current order</h2></div><span class="order-tag">SAMPLE</span></div>
-          <div class="order-line"><div><strong>Classic Burger</strong><small>2 × Rs. 550</small></div><span>Rs. 1,100</span></div>
-          <div class="order-line"><div><strong>Fresh Juice</strong><small>1 × Rs. 150</small></div><span>Rs. 150</span></div>
-          <div id="bill" class="bill-total"><span>Total bill</span><strong>Rs. 1,250</strong></div>
+          <div class="order-top"><div><p class="section-kicker">02 / ORDER</p><h2>Current order</h2></div><span class="order-tag">EMPTY</span></div>
+          <p class="empty">No items ordered yet.</p>
+          <div id="bill" class="bill-total"><span>Total bill</span><strong>Rs. 0</strong></div>
           <div class="bill-actions"><button type="button" disabled>VIEW BILL</button><button type="button" disabled class="light-button">CLEAR ORDER</button></div>
           <div class="order-help"><span class="help-icon">i</span><p>In the local C++ application, these controls update the order and stock immediately.</p></div>
         </aside>
