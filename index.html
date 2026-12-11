@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Management System | Design Preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><span>Restaurant<br><strong>Management</strong></span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a href="#menu"><span class="nav-icon">☷</span> Food menu</a>
+        <a href="#order"><span class="nav-icon">▤</span> Current order</a>
+        <a href="#bill"><span class="nav-icon">◫</span> Bill preview</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="course-badge">OOP<br><span>PROJECT</span></div>
+        <p>Made for a simple class demonstration with three sample items.</p>
+      </div>
+    </aside>
+
+    <main id="overview" class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">THE UNIVERSITY OF LAHORE</span><span class="top-divider">/</span><span>Software Engineering</span></div>
+        <span class="preview-pill"><span class="dot"></span> Design preview</span>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">RESTAURANT MANAGEMENT SYSTEM</p>
+          <h1>Good food.<br><em>Clear orders.</em></h1>
+          <p class="hero-description">A clean place to view the menu, keep an eye on stock, and prepare a customer's bill.</p>
+          <a class="hero-link" href="#menu">Explore the menu <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="plate"><div class="plate-inner"><span class="plate-line one"></span><span class="plate-line two"></span><span class="plate-line three"></span></div></div>
+          <span class="hero-art-label">SIMPLE BY DESIGN</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Sample order overview">
+        <div class="stat"><span class="stat-label">Menu items</span><strong>03</strong><small>Everyday favourites</small></div>
+        <div class="stat"><span class="stat-label">Stock available</span><strong>30</strong><small>After sample order</small></div>
+        <div class="stat"><span class="stat-label">Current order</span><strong>03</strong><small>2 burgers + 1 juice</small></div>
+        <div class="stat accent"><span class="stat-label">Bill total</span><strong>Rs. 1,250</strong><small>Sample amount</small></div>
+      </section>
+
+      <div class="content-grid">
+        <section id="menu" class="menu-section">
+          <div class="section-heading"><div><p class="section-kicker">01 / MENU</p><h2>What’s on the menu</h2></div><span>3 items available</span></div>
+          <div class="menu-list">
+            <article class="food-card"><div class="food-number">01</div><div class="food-info"><h3>Classic Burger</h3><p>Fresh, filling, and always a favourite.</p><span class="stock">10 in stock</span></div><div class="food-right"><strong>Rs. 550</strong><button type="button" disabled>ADD ITEM</button></div></article>
+            <article class="food-card"><div class="food-number biryani">02</div><div class="food-info"><h3>Chicken Biryani</h3><p>A warm plate full of familiar flavour.</p><span class="stock">8 in stock</span></div><div class="food-right"><strong>Rs. 400</strong><button type="button" disabled>ADD ITEM</button></div></article>
+            <article class="food-card"><div class="food-number juice">03</div><div class="food-info"><h3>Fresh Juice</h3><p>A cool drink to complete the meal.</p><span class="stock">15 in stock</span></div><div class="food-right"><strong>Rs. 150</strong><button type="button" disabled>ADD ITEM</button></div></article>
+          </div>
+          <p class="preview-note">This public page shows the interface design. The C++ program handles working orders on Windows.</p>
+        </section>
+
+        <aside id="order" class="order-panel">
+          <div class="order-top"><div><p class="section-kicker">02 / ORDER</p><h2>Current order</h2></div><span class="order-tag">SAMPLE</span></div>
+          <div class="order-line"><div><strong>Classic Burger</strong><small>2 × Rs. 550</small></div><span>Rs. 1,100</span></div>
+          <div class="order-line"><div><strong>Fresh Juice</strong><small>1 × Rs. 150</small></div><span>Rs. 150</span></div>
+          <div id="bill" class="bill-total"><span>Total bill</span><strong>Rs. 1,250</strong></div>
+          <div class="bill-actions"><button type="button" disabled>VIEW BILL</button><button type="button" disabled class="light-button">CLEAR ORDER</button></div>
+          <div class="order-help"><span class="help-icon">i</span><p>In the local C++ application, these controls update the order and stock immediately.</p></div>
+        </aside>
+      </div>
+
+      <footer>Restaurant Management System <span>•</span> Object-Oriented Programming project</footer>
+    </main>
+  </div>
+</body>
+</html>
