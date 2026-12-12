@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurant Management System | Design Preview</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <title>Restaurant Management System | Live Demo</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="app">
@@ -19,14 +19,14 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="course-badge">OOP<br><span>PROJECT</span></div>
-        <p>Add your own food and enter order quantities in the local C++ program.</p>
+        <p>Add food, place an order, and print a bill here. The OOP source code is written in C++.</p>
       </div>
     </aside>
 
     <main id="overview" class="main">
       <header class="topbar">
         <div><span class="eyebrow">THE UNIVERSITY OF LAHORE</span><span class="top-divider">/</span><span>Software Engineering</span></div>
-        <span class="preview-pill"><span class="dot"></span> Design preview</span>
+        <span class="preview-pill"><span class="dot"></span> Working demo</span>
       </header>
 
       <section class="hero">
@@ -42,41 +42,52 @@
         </div>
       </section>
 
-      <section class="stats" aria-label="Empty order overview">
-        <div class="stat"><span class="stat-label">Menu items</span><strong>03</strong><small>Starting foods</small></div>
-        <div class="stat"><span class="stat-label">Stock available</span><strong>33</strong><small>Before any order</small></div>
-        <div class="stat"><span class="stat-label">Current order</span><strong>0</strong><small>Nothing selected yet</small></div>
-        <div class="stat accent"><span class="stat-label">Bill total</span><strong>Rs. 0</strong><small>Starts at zero</small></div>
+      <section class="stats" aria-label="Order overview">
+        <div class="stat"><span class="stat-label">Menu items</span><strong id="menu-count">03</strong><small>Foods on the menu</small></div>
+        <div class="stat"><span class="stat-label">Stock available</span><strong id="stock-count">33</strong><small>Items still available</small></div>
+        <div class="stat"><span class="stat-label">Current order</span><strong id="order-count">0</strong><small>Items selected</small></div>
+        <div class="stat accent"><span class="stat-label">Bill total</span><strong id="bill-stat">Rs. 0</strong><small>Current total</small></div>
       </section>
 
       <div class="content-grid">
         <section id="menu" class="menu-section">
-          <div class="section-heading"><div><p class="section-kicker">01 / MENU</p><h2>What’s on the menu</h2></div><span>3 items available</span></div>
-          <div class="new-food">
-            <label>New food<input placeholder="e.g. Pizza" disabled></label>
-            <label>Price (Rs.)<input placeholder="300" disabled></label>
-            <label>Stock<input placeholder="5" disabled></label>
-            <button type="button" disabled>ADD TO MENU</button>
-          </div>
-          <div class="menu-list">
-            <article class="food-card"><div class="food-number">01</div><div class="food-info"><h3>Classic Burger</h3><p>Fresh, filling, and always a favourite.</p><span class="stock">10 in stock</span></div><div class="food-right"><strong>Rs. 550</strong><button type="button" disabled>ADD ITEM</button></div></article>
-            <article class="food-card"><div class="food-number biryani">02</div><div class="food-info"><h3>Chicken Biryani</h3><p>A warm plate full of familiar flavour.</p><span class="stock">8 in stock</span></div><div class="food-right"><strong>Rs. 400</strong><button type="button" disabled>ADD ITEM</button></div></article>
-            <article class="food-card"><div class="food-number juice">03</div><div class="food-info"><h3>Fresh Juice</h3><p>A cool drink to complete the meal.</p><span class="stock">15 in stock</span></div><div class="food-right"><strong>Rs. 150</strong><button type="button" disabled>ADD ITEM</button></div></article>
-          </div>
-          <p class="preview-note">This public page shows the interface design. The C++ program handles working orders on Windows.</p>
+          <div class="section-heading"><div><p class="section-kicker">01 / MENU</p><h2>What’s on the menu</h2></div><span id="menu-label">3 items available</span></div>
+          <form id="new-food-form" class="new-food">
+            <label>New food<input id="food-name" name="name" placeholder="e.g. Pizza" maxlength="30" required></label>
+            <label>Price (Rs.)<input id="food-price" name="price" type="number" min="1" max="10000" placeholder="300" required></label>
+            <label>Stock<input id="food-stock" name="stock" type="number" min="1" max="100" placeholder="5" required></label>
+            <button type="submit">ADD TO MENU</button>
+          </form>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+          <div id="menu-list" class="menu-list"></div>
+          <p class="preview-note">This website demo runs in your browser. The separate Windows application runs the C++ OOP code.</p>
         </section>
 
         <aside id="order" class="order-panel">
-          <div class="order-top"><div><p class="section-kicker">02 / ORDER</p><h2>Current order</h2></div><span class="order-tag">EMPTY</span></div>
-          <p class="empty">No items ordered yet.</p>
-          <div id="bill" class="bill-total"><span>Total bill</span><strong>Rs. 0</strong></div>
-          <div class="bill-actions"><button type="button" disabled>VIEW BILL</button><button type="button" disabled class="light-button">CLEAR ORDER</button></div>
-          <div class="order-help"><span class="help-icon">i</span><p>In the local C++ application, these controls update the order and stock immediately.</p></div>
+          <div class="order-top"><div><p class="section-kicker">02 / ORDER</p><h2>Current order</h2></div><span id="order-tag" class="order-tag">EMPTY</span></div>
+          <div id="order-lines"><p class="empty">No items ordered yet.</p></div>
+          <div id="bill" class="bill-total"><span>Total bill</span><strong id="bill-total">Rs. 0</strong></div>
+          <div class="bill-actions"><button id="view-bill" type="button">VIEW BILL</button><button id="clear-order" type="button" class="light-button">CLEAR ORDER</button></div>
+          <button id="print-bill" type="button" class="print-button">PRINT BILL</button>
+          <div class="order-help"><span class="help-icon">i</span><p>Enter a quantity beside a food, then press Add Item. Print Bill opens your browser's print window.</p></div>
         </aside>
       </div>
 
       <footer>Restaurant Management System <span>•</span> Object-Oriented Programming project</footer>
     </main>
   </div>
+  <dialog id="bill-dialog" class="bill-dialog">
+    <div class="dialog-heading"><div><p class="section-kicker">CUSTOMER BILL</p><h2>Order summary</h2></div><button id="close-bill" type="button" aria-label="Close bill">×</button></div>
+    <div id="dialog-lines"></div>
+    <strong id="dialog-total" class="dialog-total">Total: Rs. 0</strong>
+    <button id="dialog-print" type="button" class="print-button">PRINT BILL</button>
+  </dialog>
+  <div id="print-area" class="print-area" aria-hidden="true">
+    <h1>Restaurant Management System</h1>
+    <p>Customer bill</p>
+    <div id="print-lines"></div>
+    <strong id="print-total">Total: Rs. 0</strong>
+  </div>
+  <script src="script.js?v=1" defer></script>
 </body>
 </html>
